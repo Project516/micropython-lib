@@ -2,6 +2,7 @@ pybricks-micropython-lib (1.9.3.152~gb23b913+ev3dev1) trixie; urgency=medium
 
   * Build for trixie.
   * Fix os.walk() not entering subdirectories.
+  * Use PCRE2 for the re module. Debian no longer has PCRE.
 
  -- Project516 <138796702+Project516@users.noreply.github.com>  Wed, 23 Dec 2026 21:45:00 +0000
 

@@ -10,7 +10,7 @@ Homepage: https://micropython.org
 
 Package: pybricks-micropython-lib
 Architecture: all
-Depends: ${misc:Depends}, pybricks-micropython
+Depends: ${misc:Depends}, libpcre2-8-0, pybricks-micropython
 Description: Standard libraries for MicroPython
  micropython-lib is a project to develop a non-monolothic standard library
  for MicroPython (https://github.com/micropython/micropython). Each module
