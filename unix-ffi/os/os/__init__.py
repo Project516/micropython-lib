@@ -5,6 +5,9 @@ import stat as stat_
 import ffilib
 import uos
 
+# This module replaces the built-in one, so keep the functions it does not define.
+from uos import *
+
 R_OK = const(4)
 W_OK = const(2)
 X_OK = const(1)

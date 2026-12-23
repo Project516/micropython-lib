@@ -11,7 +11,7 @@ Vcs-Browser: https://github.com/Project516/micropython-lib
 
 Package: micropython-lib
 Architecture: all
-Depends: ${misc:Depends}, micropython (>= 1.25)
+Depends: ${misc:Depends}, micropython (>= 1.25), micropython (<< 1.26~)
 Description: Python standard library modules for MicroPython
  Modules of the Python standard library that the Unix port of MicroPython does
  not have built in, such as argparse, datetime, logging, threading and unittest.

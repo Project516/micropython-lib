@@ -4,9 +4,9 @@ DEST = debian/micropython-lib/usr/lib/micropython
 
 # These need the C library through ffi.
 UNIX = _libc fcntl ffilib glob os pwd signal
-STDLIB = argparse collections collections-defaultdict contextlib copy datetime errno \
-	fnmatch functools inspect itertools logging operator os-path pkgutil pprint \
-	random shutil stat string textwrap threading time traceback types unittest \
+STDLIB = argparse collections collections-defaultdict copy datetime errno \
+	fnmatch functools inspect itertools logging operator os-path pprint \
+	shutil stat string textwrap threading time traceback types unittest \
 	unittest-discover
 
 %:
