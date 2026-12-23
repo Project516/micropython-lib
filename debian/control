@@ -2,15 +2,15 @@ Source: pybricks-micropython-lib
 Maintainer: David Lechner <david@lechnology.com>
 Section: python
 Priority: optional
-Build-Depends: debhelper (>= 10), pybricks-mpy-cross
+Build-Depends: debhelper-compat (= 13), pybricks-mpy-cross
 Standards-Version: 3.9.8
-Vcs-Browser: https://github.com/pybricks/micropython-lib
-Vcs-Git: https://github.com/pybricks/micropython-lib.git
+Vcs-Browser: https://github.com/Project516/micropython-lib
+Vcs-Git: https://github.com/Project516/micropython-lib.git -b pybricks-ev3dev-trixie
 Homepage: https://micropython.org
 
 Package: pybricks-micropython-lib
-Architecture: any
-Depends: ${misc:Depends}, micropython
+Architecture: all
+Depends: ${misc:Depends}, pybricks-micropython
 Description: Standard libraries for MicroPython
  micropython-lib is a project to develop a non-monolothic standard library
  for MicroPython (https://github.com/micropython/micropython). Each module
