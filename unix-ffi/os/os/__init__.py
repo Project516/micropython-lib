@@ -29,7 +29,9 @@ name = "posix"
 sep = "/"
 curdir = "."
 pardir = ".."
-environ = {"WARNING": "NOT_IMPLEMENTED"}
+# A copy from the start of the program. Use putenv to change what children get.
+with open("/proc/self/environ") as f:
+    environ = dict(v.split("=", 1) for v in f.read().split("\0") if "=" in v)
 
 
 libc = ffilib.libc()

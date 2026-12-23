@@ -6,7 +6,7 @@ DEST = debian/micropython-lib/usr/lib/micropython
 UNIX = _libc fcntl ffilib glob os pwd signal
 STDLIB = argparse collections collections-defaultdict copy datetime errno \
 	fnmatch functools inspect itertools logging operator os-path pprint \
-	shutil stat string textwrap threading time traceback types unittest \
+	shutil stat string threading time traceback types unittest \
 	unittest-discover
 
 %:
@@ -17,7 +17,7 @@ override_dh_auto_test:
 
 override_dh_auto_install:
 	set -e; for dir in $(addprefix unix-ffi/,$(UNIX)) $(addprefix python-stdlib/,$(STDLIB)); do \
-		for file in $$(cd $$dir && find . -name '*.py' ! -name manifest.py \
+		for file in $$(cd $$dir && find . -name '*.py' ! -name manifest.py ! -path './tests/*' \
 				! -name 'test*' ! -name 'example*' -printf '%P\n'); do \
 			mkdir -p $(DEST)/$$(dirname $$file); \
 			mpy-cross -s $$file -o $(DEST)/$${file%.py}.mpy $$dir/$$file; \
