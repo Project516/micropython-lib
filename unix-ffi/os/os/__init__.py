@@ -167,9 +167,8 @@ def walk(top, topdown=True):
     files = []
     dirs = []
     for dirent in ilistdir(top):
-        mode = dirent[1] << 12
         fname = fsdecode(dirent[0])
-        if stat_.S_ISDIR(mode):
+        if stat_.S_ISDIR(dirent[1]):
             if fname != "." and fname != "..":
                 dirs.append(fname)
         else:
