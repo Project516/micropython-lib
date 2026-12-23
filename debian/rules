@@ -16,9 +16,10 @@ override_dh_auto_build:
 override_dh_auto_test:
 
 override_dh_auto_install:
-	mkdir -p $(DEST)
 	set -e; for dir in $(addprefix unix-ffi/,$(UNIX)) $(addprefix python-stdlib/,$(STDLIB)); do \
-		(cd $$dir && find . -name '*.py' ! -name manifest.py ! -name 'test*' \
-			! -name 'example*' -exec cp --parents {} $(CURDIR)/$(DEST) \;); \
+		for file in $$(cd $$dir && find . -name '*.py' ! -name manifest.py \
+				! -name 'test*' ! -name 'example*' -printf '%P\n'); do \
+			mkdir -p $(DEST)/$$(dirname $$file); \
+			mpy-cross -s $$file -o $(DEST)/$${file%.py}.mpy $$dir/$$file; \
+		done; \
 	done
-	find $(DEST) -type f -exec chmod 644 {} +

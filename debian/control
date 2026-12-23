@@ -4,7 +4,7 @@ Section: python
 Priority: optional
 Standards-Version: 4.7.2
 Rules-Requires-Root: no
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), mpy-cross (>= 1.25)
 Homepage: https://github.com/micropython/micropython-lib
 Vcs-Git: https://github.com/Project516/micropython-lib.git -b ev3dev-trixie
 Vcs-Browser: https://github.com/Project516/micropython-lib
@@ -17,4 +17,5 @@ Description: Python standard library modules for MicroPython
  not have built in, such as argparse, datetime, logging, threading and unittest.
  .
  Modules that MicroPython has built in are not included, except where they add
- something, such as os and collections.
+ something, such as os and collections. The modules are compiled, so that they
+ load fast.
