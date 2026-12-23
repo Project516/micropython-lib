@@ -1,0 +1,20 @@
+Source: micropython-lib
+Maintainer: Project516 <138796702+Project516@users.noreply.github.com>
+Section: python
+Priority: optional
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Build-Depends: debhelper-compat (= 13)
+Homepage: https://github.com/micropython/micropython-lib
+Vcs-Git: https://github.com/Project516/micropython-lib.git -b ev3dev-trixie
+Vcs-Browser: https://github.com/Project516/micropython-lib
+
+Package: micropython-lib
+Architecture: all
+Depends: ${misc:Depends}, micropython (>= 1.25)
+Description: Python standard library modules for MicroPython
+ Modules of the Python standard library that the Unix port of MicroPython does
+ not have built in, such as argparse, datetime, logging, threading and unittest.
+ .
+ Modules that MicroPython has built in are not included, except where they add
+ something, such as os and collections.

@@ -1,0 +1,6 @@
+micropython-lib (20261221-ev3dev1) trixie; urgency=medium
+
+  * Package the modules that ev3dev programs use, for MicroPython 1.25.
+
+ -- Project516 <138796702+Project516@users.noreply.github.com>  Wed, 23 Dec 2026 15:00:00 +0000
+
