@@ -11,11 +11,14 @@ Vcs-Browser: https://github.com/Project516/micropython-lib
 
 Package: micropython-lib
 Architecture: all
-Depends: ${misc:Depends}, micropython (>= 1.25), micropython (<< 1.26~)
+Depends: ${misc:Depends}, libpcre2-8-0, micropython (>= 1.25), micropython (<< 1.26~)
+Recommends: libncursesw6, libsqlite3-0
 Description: Python standard library modules for MicroPython
  Modules of the Python standard library that the Unix port of MicroPython does
- not have built in, such as argparse, datetime, logging, threading and unittest.
+ not have built in, such as argparse, base64, datetime, logging, threading and
+ unittest, and modules for MQTT, HTTP and DNS.
  .
- Modules that MicroPython has built in are not included, except where they add
- something, such as os and collections. The modules are compiled, so that they
- load fast.
+ Modules that MicroPython has built in are only included where they add
+ something, such as os, re and collections. The names with a u in front, such as
+ ujson, are always the built-in ones. The modules are compiled, so that they load
+ fast.

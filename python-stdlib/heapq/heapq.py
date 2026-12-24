@@ -515,3 +515,6 @@ if __name__ == "__main__":
     import doctest
 
     doctest.testmod()
+
+# The built-in ones are faster.
+from uheapq import *

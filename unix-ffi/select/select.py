@@ -5,6 +5,7 @@ import errno
 import ffilib
 import utime
 import math
+import uselect
 from uselect import *
 
 
@@ -103,3 +104,42 @@ def epoll(sizehint=4):
     fd = epoll_create(sizehint)
     os.check_error(fd)
     return Epoll(fd)
+
+
+class _Poll:
+    def __init__(self):
+        self._poll = uselect.poll()
+        self._sockets = {}
+
+    # C code cannot read the sockets of the socket module, only the one inside.
+    def _native(self, obj):
+        sock = getattr(obj, "_sock", obj)
+        if sock is not obj:
+            self._sockets[id(sock)] = obj
+        return sock
+
+    def register(self, obj, *args):
+        return self._poll.register(self._native(obj), *args)
+
+    def modify(self, obj, eventmask):
+        return self._poll.modify(self._native(obj), eventmask)
+
+    def unregister(self, obj):
+        sock = getattr(obj, "_sock", obj)
+        self._sockets.pop(id(sock), None)
+        return self._poll.unregister(sock)
+
+    def _result(self, r):
+        return (self._sockets.get(id(r[0]), r[0]),) + tuple(r[1:])
+
+    def poll(self, *args):
+        r = self._poll.poll(*args)
+        return [self._result(x) for x in r] if self._sockets else r
+
+    def ipoll(self, *args):
+        r = self._poll.ipoll(*args)
+        return map(self._result, r) if self._sockets else r
+
+
+def poll():
+    return _Poll()

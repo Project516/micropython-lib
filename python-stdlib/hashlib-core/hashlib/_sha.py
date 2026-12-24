@@ -27,7 +27,7 @@ class sha:
         self._update(s)
 
     def digest(self):
-        return self.copy()._final()[: self._digestsize]
+        return bytes(self.copy()._final()[: self._digestsize])
 
     def hexdigest(self):
         return "".join(["%.2x" % i for i in self.digest()])
