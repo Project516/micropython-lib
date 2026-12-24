@@ -1,3 +1,11 @@
+micropython-lib (20261224-ev3dev1) trixie; urgency=medium
+
+  * Add all modules that worked on ev3dev-stretch.
+  * re: support back-references, characters outside of ASCII and matches that
+    are empty, and do not leak memory.
+
+ -- Project516 <138796702+Project516@users.noreply.github.com>  Thu, 24 Dec 2026 02:00:00 +0000
+
 micropython-lib (20261221-ev3dev1) trixie; urgency=medium
 
   * Package the modules that ev3dev programs use, for MicroPython 1.25.

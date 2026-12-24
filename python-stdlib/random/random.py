@@ -1,3 +1,4 @@
+import urandom
 from urandom import *
 
 _getrandbits32 = getrandbits
@@ -16,29 +17,29 @@ def getrandbits(bits: int) -> int:
     return d
 
 
-def randrange(start, stop=None):
-    if stop is None:
-        stop = start
-        start = 0
-    upper = stop - start
-    bits = 0
-    pwr2 = 1
-    while upper > pwr2:
-        pwr2 <<= 1
-        bits += 1
-    while True:
-        r = getrandbits(bits)
-        if r < upper:
-            break
-    return r + start
-
-
-def randint(start, stop):
-    return randrange(start, stop + 1)
-
-
 def shuffle(seq):
     l = len(seq)
     for i in range(l):
         j = randrange(l)
         seq[i], seq[j] = seq[j], seq[i]
+
+
+def randrange(start, stop=None, step=1):
+    try:
+        return urandom.randrange(start) if stop is None else urandom.randrange(start, stop, step)
+    except OverflowError:
+        pass
+    if stop is None:
+        start, stop = 0, start
+    n = (stop - start + step - 1) // step
+    bits = 1
+    while n >> bits:
+        bits += 1
+    while True:
+        r = getrandbits(bits)
+        if r < n:
+            return start + r * step
+
+
+def randint(start, stop):
+    return randrange(start, stop + 1)

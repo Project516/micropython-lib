@@ -40,6 +40,8 @@ ERANGE = 34  # Math result not representable
 
 # Override the table above with the built-in module's values, which come from
 # this port's system headers.  The u-prefix reaches the built-in module.
+EAFNOSUPPORT = 97  # Address family not supported
+
 try:
     from uerrno import *
 except ImportError:

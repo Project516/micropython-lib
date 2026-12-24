@@ -1,6 +1,9 @@
 from utime import *
 from micropython import const
 
+# The clock is a float with double precision here.
+from utime import time as perf_counter, clock as process_time
+
 _TS_YEAR = const(0)
 _TS_MON = const(1)
 _TS_MDAY = const(2)

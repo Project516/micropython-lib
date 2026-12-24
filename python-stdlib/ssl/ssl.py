@@ -34,7 +34,8 @@ class SSLContext:
         self, sock, server_side=False, do_handshake_on_connect=True, server_hostname=None
     ):
         return self._context.wrap_socket(
-            sock,
+            # The sockets of the socket module hold the built-in one.
+            getattr(sock, "_sock", sock),
             server_side=server_side,
             do_handshake_on_connect=do_handshake_on_connect,
             server_hostname=server_hostname,
